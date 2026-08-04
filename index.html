@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f8d8e8" />
+  <title>Un mes contigo :3</title>
+
+  <!-- Fuentes editables: puedes cambiarlas por otras de Google Fonts si quieres -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Playfair+Display:wght@700;800&family=Caveat:wght@700&family=Sacramento&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+      EDITABLE: COLORES PRINCIPALES
+      Cambia aquí toda la paleta si deseas otro estilo.
+    ========================================================== */
+    :root{
+      --bg-1:#fff7fb;
+      --bg-2:#ffeef7;
+      --bg-3:#fdf4dc;
+      --card:#ffffffcc;
+      --card-strong:#ffffffeb;
+      --line:#f2c4d8;
+      --pink:#f7b8d4;
+      --pink-2:#f39ec2;
+      --gold:#ffd66e;
+      --gold-2:#ffebac;
+      --text:#5c4655;
+      --muted:#8a6f80;
+      --shadow: 0 20px 50px rgba(104, 58, 82, .15);
+      --shadow-strong: 0 30px 70px rgba(104, 58, 82, .20);
+      --radius: 28px;
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      min-height:100vh;
+      overflow-x:hidden;
+      color:var(--text);
+      font-family:"Quicksand", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255,255,255,.95), transparent 25%),
+        radial-gradient(circle at 80% 20%, rgba(255,214,110,.18), transparent 20%),
+        radial-gradient(circle at 10% 80%, rgba(247,184,212,.18), transparent 22%),
+        linear-gradient(180deg, var(--bg-1), var(--bg-2) 52%, var(--bg-3));
+    }
+
+    /* Fondo decorativo */
+    .bg-orbs::before,
+    .bg-orbs::after{
+      content:"";
+      position:fixed;
+      inset:auto;
+      width:340px;
+      height:340px;
+      border-radius:50%;
+      filter:blur(50px);
+      opacity:.45;
+      z-index:0;
+      pointer-events:none;
+      animation: floatGlow 10s ease-in-out infinite;
+    }
+    .bg-orbs::before{
+      top:-90px; left:-90px;
+      background:rgba(247,184,212,.55);
+    }
+    .bg-orbs::after{
+      right:-100px; top:18%;
+      background:rgba(255,214,110,.35);
+      animation-delay:-3s;
+    }
+    @keyframes floatGlow{
+      0%,100%{ transform:translate3d(0,0,0) scale(1); }
+      50%{ transform:translate3d(12px,18px,0) scale(1.08); }
+    }
+
+    /* Contenedor principal */
+    .page{
+      position:relative;
+      z-index:1;
+      width:min(100%, 1160px);
+      margin:0 auto;
+      padding:18px;
+    }
+
+    /* =========================
+       PORTADA
+       ========================= */
+    .cover{
+      min-height:100svh;
+      display:grid;
+      place-items:center;
+      padding:20px;
+      position:relative;
+      text-align:center;
+    }
+    .cover-card{
+      width:min(100%, 560px);
+      padding:18px;
+      border-radius:32px;
+      background:linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.62));
+      box-shadow:var(--shadow-strong);
+      border:1px solid rgba(255,255,255,.75);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      transform:translateY(0);
+      animation: coverFloat 6s ease-in-out infinite;
+    }
+    @keyframes coverFloat{
+      0%,100%{ transform:translateY(0px); }
+      50%{ transform:translateY(-8px); }
+    }
+
+    .cover-frame{
+      position:relative;
+      border-radius:28px;
+      overflow:hidden;
+      aspect-ratio: 1 / 1;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.5), 0 16px 40px rgba(85, 58, 72, .18);
+      background:linear-gradient(135deg, rgba(255,214,110,.18), rgba(247,184,212,.25));
+    }
+    .cover-frame::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.22), transparent 35%),
+        linear-gradient(180deg, transparent, rgba(94,68,85,.10));
+      pointer-events:none;
+    }
+    .cover-frame img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transform:scale(1.01);
+    }
+
+    .cover-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:.5rem;
+      margin:16px auto 10px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.72);
+      border:1px solid rgba(242,196,216,.85);
+      color:var(--muted);
+      font-weight:700;
+      letter-spacing:.02em;
+      box-shadow:0 10px 30px rgba(122, 74, 95, .08);
+    }
+
+    .title{
+      margin:10px 0 6px;
+      font-family:"Playfair Display", serif;
+      font-size:clamp(2rem, 6vw, 4.2rem);
+      line-height:.95;
+      letter-spacing:-.03em;
+      color:#4f3a49;
+      text-shadow:0 1px 0 rgba(255,255,255,.7);
+    }
+    .subtitle{
+      margin:0 auto 18px;
+      max-width:42ch;
+      color:var(--muted);
+      font-size:clamp(.96rem, 2.8vw, 1.08rem);
+      line-height:1.65;
+    }
+
+    .open-btn{
+      appearance:none;
+      border:none;
+      cursor:pointer;
+      padding:14px 28px;
+      border-radius:999px;
+      font-size:1rem;
+      font-weight:800;
+      letter-spacing:.02em;
+      color:#4d3040;
+      background:linear-gradient(135deg, #ffdce8, #ffc6de 55%, #ffe7a7);
+      box-shadow: 0 16px 40px rgba(247, 184, 212, .35), inset 0 1px 0 rgba(255,255,255,.9);
+      transition:transform .25s ease, box-shadow .25s ease, filter .25s ease;
+      position:relative;
+      isolation:isolate;
+    }
+    .open-btn::after{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      border-radius:inherit;
+      background:linear-gradient(90deg, rgba(255,255,255,.55), transparent 35%, rgba(255,255,255,.3));
+      opacity:.7;
+      z-index:-1;
+      filter:blur(10px);
+    }
+    .open-btn:hover{ transform:translateY(-2px) scale(1.02); box-shadow:0 20px 45px rgba(247, 184, 212, .45); }
+    .open-btn:active{ transform:translateY(1px) scale(.99); }
+
+    /* =========================
+       CONTENIDO
+       ========================= */
+    main{
+      display:none;
+      padding:8px 0 34px;
+    }
+
+    .hero{
+      margin:4px auto 22px;
+      padding:22px 18px 6px;
+      text-align:center;
+    }
+    .hero h1{
+      margin:0;
+      font-family:"Playfair Display", serif;
+      font-size:clamp(2rem, 5vw, 3.4rem);
+      line-height:1;
+      letter-spacing:-.03em;
+      color:#513c4c;
+    }
+    .hero p{
+      margin:12px auto 0;
+      max-width:60ch;
+      color:var(--muted);
+      font-size:clamp(.95rem, 2.5vw, 1.05rem);
+      line-height:1.8;
+    }
+
+    .grid{
+      display:grid;
+      gap:18px;
+    }
+    .card{
+      position:relative;
+      border-radius:var(--radius);
+      padding:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.66));
+      border:1px solid rgba(242,196,216,.72);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at top right, rgba(255,214,110,.14), transparent 32%),
+        radial-gradient(circle at bottom left, rgba(247,184,212,.12), transparent 28%);
+      pointer-events:none;
+    }
+
+    .section-title{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin:0 0 14px;
+      font-family:"Playfair Display", serif;
+      font-size:clamp(1.4rem, 4vw, 2rem);
+      color:#4d3848;
+      letter-spacing:-.02em;
+    }
+    .section-title span{
+      display:grid;
+      place-items:center;
+      width:40px;
+      height:40px;
+      border-radius:14px;
+      background:linear-gradient(135deg, #ffe6ef, #fff7d7);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.95);
+      flex:0 0 auto;
+    }
+
+    /* Contador */
+    #counter{
+      display:grid;
+      gap:10px;
+      grid-template-columns:repeat(4, minmax(0, 1fr));
+      margin-top:12px;
+    }
+    .count-box{
+      padding:14px 10px;
+      border-radius:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,248,251,.92));
+      border:1px solid rgba(242,196,216,.75);
+      box-shadow:0 14px 30px rgba(107, 67, 88, .08);
+      text-align:center;
+    }
+    .count-num{
+      display:block;
+      font-family:"Playfair Display", serif;
+      font-size:clamp(1.2rem, 4vw, 2rem);
+      color:#553e4f;
+      line-height:1;
+      margin-bottom:6px;
+    }
+    .count-label{
+      display:block;
+      color:var(--muted);
+      font-weight:700;
+      font-size:.85rem;
+      letter-spacing:.02em;
+      text-transform:uppercase;
+    }
+    .count-note{
+      grid-column:1 / -1;
+      text-align:center;
+      color:var(--muted);
+      font-size:.96rem;
+      line-height:1.65;
+      margin-top:2px;
+    }
+
+    /* Carta */
+    .letter-shell{
+      position:relative;
+      padding:2px;
+      border-radius:26px;
+      background:linear-gradient(135deg, rgba(247,184,212,.55), rgba(255,214,110,.45), rgba(255,255,255,.9));
+      box-shadow: 0 20px 45px rgba(102, 66, 84, .10);
+    }
+    .letter{
+      max-height:min(56vh, 560px);
+      overflow:auto;
+      padding:20px 18px;
+      border-radius:24px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.97), rgba(255,253,247,.98)),
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255,255,255,0),
+          rgba(255,255,255,0) 28px,
+          rgba(246, 210, 227, .22) 29px
+        );
+      border:1px solid rgba(242,196,216,.6);
+      line-height:1.95;
+      font-size:clamp(1.08rem, 2.8vw, 1.55rem);
+      font-family:"Caveat", cursive;
+      color:#473642;
+      text-shadow:0 1px 0 rgba(255,255,255,.7);
+      scrollbar-width:thin;
+      scrollbar-color:#f2b6cd rgba(255,255,255,.35);
+    }
+    .letter::-webkit-scrollbar{ width:10px; }
+    .letter::-webkit-scrollbar-track{ background:rgba(255,255,255,.25); border-radius:999px; }
+    .letter::-webkit-scrollbar-thumb{ background:linear-gradient(180deg, #f7c0d7, #ffd66e); border-radius:999px; }
+    .letter p{ margin:0 0 14px; }
+
+    /* Playlist */
+    .playlist-box{
+      display:grid;
+      gap:12px;
+    }
+    .playlist-link{
+      display:block;
+      padding:16px 18px;
+      border-radius:22px;
+      text-decoration:none;
+      color:#4d3040;
+      background:linear-gradient(135deg, rgba(255,255,255,.95), rgba(255,238,247,.95));
+      border:1px solid rgba(242,196,216,.75);
+      box-shadow:0 14px 30px rgba(107, 67, 88, .08);
+      overflow-wrap:anywhere;
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .playlist-link:hover{
+      transform:translateY(-2px);
+      box-shadow:0 20px 34px rgba(107, 67, 88, .12);
+    }
+
+    /* Pie de página decorativo */
+    .footer-note{
+      text-align:center;
+      color:var(--muted);
+      font-size:.95rem;
+      line-height:1.7;
+      margin:18px 0 72px;
+      padding:0 8px;
+    }
+
+    /* Botones flotantes */
+    .float-btn{
+      position:fixed;
+      right:16px;
+      width:58px;
+      height:58px;
+      border:none;
+      border-radius:18px;
+      cursor:pointer;
+      z-index:25;
+      display:grid;
+      place-items:center;
+      color:#4a3441;
+      background:linear-gradient(135deg, rgba(255,255,255,.92), rgba(255,236,246,.92));
+      border:1px solid rgba(242,196,216,.75);
+      box-shadow:0 18px 36px rgba(89, 60, 73, .18);
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .float-btn:hover{ transform:translateY(-2px); box-shadow:0 24px 46px rgba(89, 60, 73, .22); }
+    .float-btn:active{ transform:translateY(1px); }
+    #musicBtn{ bottom:92px; }
+    #topBtn{ bottom:18px; opacity:0; pointer-events:none; }
+    #topBtn.show{ opacity:1; pointer-events:auto; }
+
+    /* Animaciones de aparición al hacer scroll */
+    .reveal{
+      opacity:0;
+      transform:translateY(22px) scale(.985);
+      transition:opacity .8s ease, transform .8s ease;
+    }
+    .reveal.visible{
+      opacity:1;
+      transform:translateY(0) scale(1);
+    }
+
+    /* Pétalos y corazones */
+    .petal,
+    .heart{
+      position:fixed;
+      pointer-events:none;
+      z-index:30;
+      user-select:none;
+      will-change:transform, opacity;
+    }
+    .petal{
+      top:-20px;
+      font-size:clamp(18px, 2.2vw, 30px);
+      filter:drop-shadow(0 4px 8px rgba(255, 150, 190, .18));
+      animation: fall linear forwards;
+    }
+    @keyframes fall{
+      0%{ transform:translate3d(0,0,0) rotate(0deg) scale(1); opacity:.95; }
+      100%{ transform:translate3d(var(--drift, 0px), 112vh, 0) rotate(380deg) scale(.92); opacity:0; }
+    }
+    .heart{
+      font-size:20px;
+      text-shadow:0 6px 16px rgba(255, 125, 168, .25);
+    }
+
+    /* Música visible pero sutil */
+    .music-pill{
+      position:fixed;
+      right:86px;
+      bottom:24px;
+      z-index:24;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.72);
+      border:1px solid rgba(242,196,216,.7);
+      color:var(--muted);
+      font-size:.84rem;
+      font-weight:700;
+      box-shadow:0 12px 30px rgba(89, 60, 73, .10);
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+      max-width:min(54vw, 290px);
+      overflow:hidden;
+      white-space:nowrap;
+      text-overflow:ellipsis;
+    }
+
+    /* Responsivo */
+    @media (max-width: 820px){
+      .page{ padding:12px; }
+      .cover-card{ padding:14px; border-radius:28px; }
+      #counter{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .music-pill{ display:none; }
+      .float-btn{ right:12px; width:54px; height:54px; border-radius:16px; }
+      #musicBtn{ bottom:84px; }
+      #topBtn{ bottom:16px; }
+    }
+
+    @media (max-width: 520px){
+      .cover{ padding:12px; }
+      .cover-badge{ font-size:.9rem; }
+      .title{ font-size:clamp(1.8rem, 11vw, 3rem); }
+      .subtitle{ font-size:.96rem; }
+      .open-btn{ width:100%; max-width:280px; }
+      .hero{ padding-top:8px; }
+      .card{ padding:14px; border-radius:24px; }
+      .section-title{ font-size:1.3rem; }
+      .section-title span{ width:36px; height:36px; }
+      .letter{ max-height:48vh; font-size:clamp(1.02rem, 4vw, 1.36rem); }
+      .count-box{ padding:12px 8px; border-radius:18px; }
+      .count-label{ font-size:.72rem; }
+    }
+
+    /* Ajuste de accesibilidad */
+    :focus-visible{
+      outline:3px solid rgba(247,184,212,.95);
+      outline-offset:3px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-orbs" aria-hidden="true"></div>
+
+  <!-- =========================
+       PORTADA
+       ========================= -->
+  <section class="cover" id="cover">
+    <div class="cover-card">
+      <div class="cover-frame">
+        <!-- ================= EDITABLE: FOTO =================
+             Reemplaza "portada.jpg" por tu imagen o deja este nombre si usarás ese archivo.
+        -->
+        <img src="portada.jpg" alt="portada.jpg" />
+      </div>
+
+      <div class="cover-badge">❀ Un mes el cual parecio durar un solo segundo ❀</div>
+
+      <!-- ================= EDITABLE: NOMBRES ================= -->
+      <h1 class="title">Nosotros ( ˘ ³˘)♥︎</h1>
+
+      <p class="subtitle">
+        Desde ahora y siempre ellos represenaran nuestro amor entero, te agradeceré una y mil veces más por haber aparecido en mi vida,jamas me cansaré de repetir que eres lo más hermoso que pudo haberme pasado, te amo.
+      </p>
+
+      <button class="open-btn" type="button" id="openBtn">Abrir</button>
+    </div>
+  </section>
+
+  <!-- =========================
+       CONTENIDO PRINCIPAL
+       ========================= -->
+  <main id="content" class="page" aria-live="polite">
+    <header class="hero reveal">
+      <h1>Feliz primer mes ❤</h1>
+      <p>
+        Realmente espero que duremos toda una vida juntos, y si no es así te hago un embrujo para que así sea.
+      </p>
+    </header>
+
+    <section class="card reveal">
+      <h2 class="section-title"><span>⏳</span>Contador de nuestro amor</h2>
+      <!-- ================= EDITABLE: FECHA INICIAL =================
+           Cambia la fecha base si alguna vez la necesitas ajustar.
+           Actualmente inicia el 4 de julio.
+      -->
+      <div id="counter" aria-label="Contador de relación"></div>
+    </section>
+
+    <section class="card reveal">
+      <h2 class="section-title"><span>✮</span>Para; Mi princesita</h2>
+
+      <div class="letter-shell">
+        <article id="letter" class="letter" aria-label="Carta editable">
+          <!-- ================= EDITABLE: CARTA =================
+               Escribe aquí tu carta completa.
+               Este apartado tiene scroll independiente.
+          -->
+          <p>Amor mío, hoy que cumplimos un mes de relación, siento que el corazón se me llena de una forma tan grande que me cuesta encontrar palabras suficientes para describir todo lo que significas para mí. Un solo mes parece poco para algunas personas, pero para mí ha sido suficiente para entender que tu llegada a mi vida cambió todo de la manera más hermosa posible. Desde que estás conmigo, mis días tienen otro brillo, mis pensamientos descansan en una paz que antes no conocía y mis sonrisas nacen con más facilidad, porque ahora existe en mi vida alguien que me inspira admiración y un cariño inmenso. No exagero cuando digo que hiciste de mi vida la más linda que podría existir, porque contigo todo se siente más bonito, más lleno de sentido. Eres esa clase de persona que sin quererlo transforma lo cotidiano en algo especial, lo simple en algo memorable y lo silencioso en algo cálido. Desde que estás a mi lado, incluso los momentos más pequeños han ganado valor, porque ahora cada recuerdo contigo tiene un lugar importante en mí. Me has hecho sentir querido de una manera tan sincera que a veces me quedo pensando en lo afortunado que soy por tenerte, por poder llamarte mi novia, por poder compartir contigo este pedacito de tiempo que ya significa tanto para mi corazón. Tu presencia en mi vida no solo la ha hecho más bonita, la ha hecho más viva, más dulce, más completa, y eso es algo que jamás voy a dejar de agradecer.</p>
+          <p>
+            Y es que además de ser una mujer hermosa físicamente, eres todavía más bella en todo lo que no siempre se ve a simple vista, en esa esencia tuya que me enamora cada día más. Tu belleza no termina en tu rostro, en tu sonrisa o en la forma tan encantadora en que luces; va mucho más allá, porque también vive en tu forma de ser, en tu ternura, en tu manera de hablar, en la delicadeza con la que tratas lo que amas y en la luz que transmites sin darte cuenta. Eres hermosa por fuera, sí, pero también por dentro, y eso hace que tu belleza sea incomparable, porque no cualquiera tiene la capacidad de ser tan linda en todos los sentidos. Me encanta pensar que alguien tan especial decidió compartir su tiempo conmigo, porque eso me hace sentir realmente privilegiado. A veces solo te observo o pienso en ti, y me doy cuenta de que hay algo en ti que no puedo explicar del todo: una dulzura que calma, una fuerza que inspira, una ternura que abraza el alma. Eres el tipo de persona que hace que uno admire no solo su apariencia, sino todo lo que lleva dentro, todo lo que entrega, todo lo que representa. Y yo, que tengo la fortuna de quererte, no solo me enamoré de lo bonita que eres, sino también de lo noble, sincera, especial e irrepetible que eres en cada aspecto imaginable. Tu belleza no es solamente algo que se mira, es algo que se siente, algo que deja huella, algo que convierte cualquier instante contigo en un recuerdo precioso.
+          </p>
+          <p>
+            Por eso, en este primer mes de nosotros, quiero que sepas que te valoro más de lo que a veces puedo expresar, que te admiro con todo mi corazón y que estoy profundamente agradecido por cada instante que me has regalado. Gracias por existir, gracias por estar conmigo y gracias por hacer que mi vida se sienta tan hermosa desde que llegaste a ella. Ojalá pudiera poner en palabras exactas todo lo que provocas en mí, pero quizá ninguna frase sería suficiente para abarcar la magnitud de lo que siento cuando pienso en ti. Aun así, quiero intentarlo cada día, porque amarte, cuidarte y hacerte sentir especial se ha vuelto una de las cosas más bonitas que me ha pasado. Eres mi alegría, mi calma, mi más hermoso pensamiento y una de las razones más lindas por las que sonrío sin darme cuenta. Quiero seguir construyendo contigo recuerdos llenos de amor, de ternura y de momentos que nos hagan sentir orgullosos de lo que tenemos. Quiero que este mes sea solo el primero de muchos más, porque contigo aprendí que el amor puede sentirse suave y fuerte al mismo tiempo, puede ser paz y emoción, puede ser refugio y aventura. Y si hoy te digo que hiciste de mi vida la más linda que podría existir, es porque de verdad lo siento con cada parte de mí; porque desde que estás en mi historia, todo tiene más color, más sentido y más belleza, y yo no podría pedir nada mejor que seguir amándote y descubriendo contigo lo maravilloso que puede ser compartir la vida a tu lado, te amo.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card reveal">
+      <h2 class="section-title"><span>𝄞</span>Playlist</h2>
+      <div class="playlist-box">
+        <!-- ================= EDITABLE: PLAYLIST =================
+             Pega aquí tu enlace accesible (Spotify, YouTube, etc.).
+        -->
+        <a class="playlist-link" href="https://open.spotify.com/playlist/01adUt1IU4cMeDNTxsD7A9?si=LuYijWv8RliPO2jIIDP-Ig&utm_source=native-share-menu" target="_blank" rel="noopener noreferrer">
+          https://open.spotify.com/playlist/01adUt1IU4cMeDNTxsD7A9?si=LuYijWv8RliPO2jIIDP-Ig&utm_source=native-share-menu
+        </a>
+      </div>
+    </section>
+
+    <p class="footer-note reveal">
+      Te amo mucho mi vida, nunca lo olvides.
+    </p>
+  </main>
+
+  <!-- =========================
+       MÚSICA
+       ========================= -->
+  <!-- EDITABLE: MUSICA
+       Coloca tu archivo "musica.mp3" junto al HTML.
+  -->
+  <audio id="music" loop preload="auto">
+    <source src="musica.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="music-pill" id="musicState">Música lista para reproducirse</div>
+  <button class="float-btn" id="musicBtn" type="button" aria-label="Reproducir o pausar música">🎵</button>
+  <button class="float-btn" id="topBtn" type="button" aria-label="Volver arriba">↑</button>
+
+  <script>
+    /* =========================
+       EDITABLE: FECHA INICIAL
+       Cambia esta fecha si necesitas empezar el conteo desde otro día.
+    ========================= */
+    const start = new Date("2026-07-04T00:00:00");
+
+    const cover = document.getElementById("cover");
+    const content = document.getElementById("content");
+    const openBtn = document.getElementById("openBtn");
+    const music = document.getElementById("music");
+    const musicBtn = document.getElementById("musicBtn");
+    const musicState = document.getElementById("musicState");
+    const topBtn = document.getElementById("topBtn");
+    const counter = document.getElementById("counter");
+
+    function pad(n){ return String(n).padStart(2,"0"); }
+
+    function formatRelativeTime(diffMs){
+      const totalSeconds = Math.max(0, Math.floor(diffMs / 1000));
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      const months = Math.max(0, (nowDate().getFullYear() - start.getFullYear()) * 12 + (nowDate().getMonth() - start.getMonth()));
+
+      return { months, days, hours, minutes, seconds };
+    }
+
+    function nowDate(){
+      return new Date();
+    }
+
+    function updateCounter(){
+      const now = nowDate();
+      const diff = now - start;
+      const t = formatRelativeTime(diff);
+
+      counter.innerHTML = `
+        <div class="count-box"><span class="count-num">${t.months}</span><span class="count-label">meses</span></div>
+        <div class="count-box"><span class="count-num">${t.days}</span><span class="count-label">días</span></div>
+        <div class="count-box"><span class="count-num">${pad(t.hours)}</span><span class="count-label">horas</span></div>
+        <div class="count-box"><span class="count-num">${pad(t.minutes)}:${pad(t.seconds)}</span><span class="count-label">min:seg</span></div>
+        <div class="count-note">Contando desde el <b>4 de julio</b> y actualizándose automáticamente en tiempo real.</div>
+      `;
+    }
+
+    function openSite(){
+      cover.style.display = "none";
+      content.style.display = "block";
+      document.body.style.overflowX = "hidden";
+      startPetals();
+      updateCounter();
+      setInterval(updateCounter, 1000);
+
+      // Intento de autoplay por interacción del usuario
+      music.play().then(() => {
+        musicState.textContent = "Reproduciendo música de fondo";
+      }).catch(() => {
+        musicState.textContent = "Toca el botón para reproducir la música";
+      });
+
+      setTimeout(() => content.scrollIntoView({behavior:"smooth", block:"start"}), 60);
+    }
+
+    function toggleMusic(){
+      if(music.paused){
+        music.play().then(() => {
+          musicState.textContent = "Reproduciendo música de fondo";
+        }).catch(() => {
+          musicState.textContent = "No se pudo reproducir todavía";
+        });
+      }else{
+        music.pause();
+        musicState.textContent = "Música en pausa";
+      }
+    }
+
+    openBtn.addEventListener("click", openSite);
+    musicBtn.addEventListener("click", toggleMusic);
+    topBtn.addEventListener("click", () => window.scrollTo({ top:0, behavior:"smooth" }));
+
+    // Botón volver arriba visible al desplazarse
+    window.addEventListener("scroll", () => {
+      topBtn.classList.toggle("show", window.scrollY > 500);
+    });
+
+    // Aparición suave al hacer scroll
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+    // Pétalos de cerezo
+    let petalInterval = null;
+    function startPetals(){
+      if(petalInterval) return;
+      petalInterval = setInterval(() => {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.textContent = "🌸";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.setProperty("--drift", ((Math.random() * 2 - 1) * 60) + "px");
+        p.style.animationDuration = (6 + Math.random() * 5) + "s";
+        p.style.fontSize = (16 + Math.random() * 18) + "px";
+        p.style.opacity = (0.55 + Math.random() * 0.45).toFixed(2);
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 12000);
+      }, 260);
+    }
+
+    // Corazones al tocar la pantalla
+    let heartCooldown = 0;
+    window.addEventListener("pointerdown", (e) => {
+      const now = Date.now();
+      if(now - heartCooldown < 60) return;
+      heartCooldown = now;
+
+      for(let i = 0; i < 5; i++){
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent = i % 2 === 0 ? "💕" : "💗";
+        h.style.left = e.clientX + "px";
+        h.style.top = e.clientY + "px";
+        h.style.fontSize = (18 + Math.random() * 12) + "px";
+
+        const dx = (Math.random() - 0.5) * 160;
+        const dy = -120 - Math.random() * 100;
+
+        h.animate(
+          [
+            { transform: "translate(0,0) scale(1)", opacity: 1 },
+            { transform: `translate(${dx}px, ${dy}px) scale(1.4)`, opacity: 0 }
+          ],
+          { duration: 1100 + Math.random() * 300, easing: "ease-out" }
+        );
+
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1400);
+      }
+    });
+
+    // Pequeña animación de fondo en movimiento al mover el ratón / dedo
+    window.addEventListener("pointermove", (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 8;
+      const y = (e.clientY / window.innerHeight - 0.5) * 8;
+      document.documentElement.style.setProperty("--parallax-x", x + "px");
+      document.documentElement.style.setProperty("--parallax-y", y + "px");
+    });
+
+    // Estado inicial del contador para que cargue bonito si abren más tarde
+    updateCounter();
+    setInterval(updateCounter, 1000);
+  </script>
+</body>
+</html>
